@@ -1,0 +1,14 @@
+如何避免重定向时泄露 Referer？
+在源页面（如 redirect.php）设置响应头 Referrer-Policy: no-referrer，浏览器在跳转时将不会发送 Referer 字段。
+
+为什么 session_counter 关闭浏览器后计数重置？
+因为 PHP 的 Session ID 默认通过会话 Cookie 传递，浏览器关闭后该 Cookie 消失，下次访问服务器无法识别旧会话，创建新会话导致计数归零。
+
+缓存实验中，为何 30 秒内时间戳不变？
+Cache-Control: max-age=30 指令告诉浏览器该资源在 30 秒内有效，浏览器直接从本地缓存加载，不发起网络请求。
+
+inline 与 attachment 的区别是什么？
+inline 让浏览器尝试在窗口内直接渲染内容（适用于文本、图片、PDF 等），attachment 则强制弹出下载对话框，要求用户保存文件。
+
+User-Agent 可以伪造吗？
+可以。浏览器开发者工具的设备模拟功能或命令行工具（如 curl）均可修改 UA 字符串，服务端无法完全信任 UA 信息。
